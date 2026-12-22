@@ -18,6 +18,9 @@ reads it. Every model can then be fitted to one reference and used with any prod
 - `scripts/check.jl` tests the correction on years it wasn't fitted to, and `scripts/check_reference.py` compares ERA5
   and the corrected product with nClimGrid-Daily in New York's zones.
 
+The corrected temperatures of TGW's historical simulation and its four 2020-2059 futures are published with
+[NYLoadModel.jl](https://github.com/acorn-model/NYLoadModel.jl), in release `inputs-2026-12-22`.
+
 The zones are New York's 11 load zones (A to K), 29 neighboring zones (ISO New England's eight load zones, Ontario and
 20 transmission zones of PJM) and Montréal-Trudeau airport.
 
