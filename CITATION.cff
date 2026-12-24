@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "temperature-correction: bias correction of climate products' temperatures to ERA5"
+message: If you use these scripts, please cite the release that you used.
+type: software
+license: MIT
+authors:
+  - family-names: Srikrishnan
+    given-names: Vivek
+    affiliation: Cornell University
+    orcid: "https://orcid.org/0000-0003-0049-3805"
+repository-code: "https://github.com/acorn-model/temperature-correction"
+abstract: >-
+  Julia scripts that correct the 2m air temperature of a climate product to the ERA5 reanalysis by quantile delta
+  mapping, for each zone, day of the year and hour of the day. They work on tables of hourly or daily temperatures and
+  keep a simulation's own warming.
+keywords:
+  - bias correction
+  - quantile delta mapping
+  - temperature
+  - ERA5
+  - climate data
+references:
+  - type: data
+    title: >-
+      ERA5 hourly 2m temperature for New York State's power system zones and neighboring power systems, 1979 to June 2026
+    authors:
+      - family-names: Srikrishnan
+        given-names: Vivek
+        orcid: "https://orcid.org/0000-0003-0049-3805"
+    year: 2026
+    doi: 10.5281/zenodo.25615925
