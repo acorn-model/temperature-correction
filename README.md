@@ -94,7 +94,8 @@ airport. [NYLoadModel.jl](https://github.com/acorn-model/NYLoadModel.jl) turns t
 - **ERA5:** hourly data on single levels from 1940 to present, Copernicus Climate Change Service, CC BY 4.0
   (https://doi.org/10.24381/cds.adbb2d47). The script reads the public copy that NSF NCAR keeps on AWS
   (https://doi.org/10.5065/BH6N-5N20).
-- **ERA5 in the 41 zones:** the published table, CC BY 4.0 (https://doi.org/10.5281/zenodo.25615925).
+- **ERA5 in the 41 zones:** Srikrishnan (2026), ERA5 hourly 2m temperature for New York State's power system zones and
+  neighboring power systems, 1979 to June 2026, CC BY 4.0 (https://doi.org/10.5281/zenodo.25615925).
 - **TGW:** Jones et al. (2022), IM3/HyperFACETS Thermodynamic Global Warming (TGW) Simulation Datasets, CC BY 4.0
   (https://doi.org/10.57931/1885756).
 - **nClimGrid-Daily:** Durre et al. (2022), https://doi.org/10.25921/c4gt-r169, used only to check the results.
