@@ -2,6 +2,7 @@ using DataFrames, Dates, Random, Statistics, Test
 
 include(joinpath(@__DIR__, "..", "src", "quantile_delta_mapping.jl"))
 include(joinpath(@__DIR__, "..", "src", "era5.jl"))
+include(joinpath(@__DIR__, "..", "src", "era5_table.jl"))
 
 hours(a, b) = collect(DateTime(a):Hour(1):DateTime(b + 1) - Hour(1))
 "A made-up temperature: a yearly and a daily cycle, and noise whose spread is larger in winter."
@@ -107,4 +108,22 @@ end
 
 @testset "names of ERA5's files" begin
     @test endswith(era5_file(Date(2024, 2)), "202402/e5.oper.an.sfc.128_167_2t.ll025sc.2024020100_2024022923.nc")
+end
+
+@testset "the published table is downloaded once and verified" begin
+    mktempdir() do folder
+        source = joinpath(folder, "table.csv")
+        write(source, "time,A\n2019-01-01 00:00:00,1.5\n")
+        url, sum = "file://$source?download=1", bytes2hex(open(SHA.sha256, source))
+        out = joinpath(folder, "output")
+        path = era5_table(out; url, sha256=sum)
+        @test basename(path) == "table.csv" && read(path) == read(source)
+        rm(source)
+        @test era5_table(out; url, sha256=sum) == path      # from the folder, not the address
+        write(path, "changed")
+        @test_throws "is not the published ERA5 table" era5_table(out; url, sha256=sum)
+        write(source, "another file")
+        @test_throws "checksum differs" era5_table(joinpath(folder, "other"); url, sha256=sum)
+        @test isempty(readdir(joinpath(folder, "other")))
+    end
 end
