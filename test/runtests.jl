@@ -1,6 +1,7 @@
 using DataFrames, Dates, Random, Statistics, Test
 
 include(joinpath(@__DIR__, "..", "src", "quantile_delta_mapping.jl"))
+include(joinpath(@__DIR__, "..", "src", "era5.jl"))
 
 hours(a, b) = collect(DateTime(a):Hour(1):DateTime(b + 1) - Hour(1))
 "A made-up temperature: a yearly and a daily cycle, and noise whose spread is larger in winter."
@@ -80,4 +81,30 @@ end
     @test_throws "no full year" fit_correction(ref, transform(his, :time => ByRow(x -> x + Year(40)) => :time))
     odd = his[hour.(t) .% 3 .== 0, :]
     @test_throws "hours" correct(c, odd)
+end
+
+@testset "zone means of a gridded field" begin
+    lon, lat = collect(0:0.25:359.75), collect(90:-0.25:-90)
+    land = zeros(length(lon), length(lat))
+    at(x, y) = (findfirst(==(mod(x, 360)), lon), findfirst(==(y), lat))
+    foreach(p -> land[at(p...)...] = 1, [(-74, 41), (-73.5, 41), (-0.25, 51.5), (-70, 45)])
+    places = DataFrame(zone=["A", "A", "B", "C"], lat=[41.05, 41.05, 51.5, 45], lon=[-74.1, -73.45, 0.1, -70],
+                       weight=[1, 3, 5, 2])
+    cells = zone_cells(places, lon, lat, land)
+    @test collect(zip(cells.j, cells.i)) == [at(-74, 41), at(-73.5, 41), at(-0.25, 51.5), at(-70, 45)]
+    @test cells.share == [0.25, 0.75, 1, 1]
+    @test cells.km[4] == 0 && 20 < cells.km[3] < 30     # 0.35 degrees of longitude at 51.5 N, across the meridian
+
+    kelvin = [273.15 + j / 100 + i / 10 + h for j in eachindex(lon), i in eachindex(lat), h in 1:3]
+    value(c, h) = c.j / 100 + c.i / 10 + h
+    direct = [sum(c.share * value(c, h) for c in eachrow(cells) if c.zone == z) for h in 1:3, z in ["A", "B", "C"]]
+    # the size of the stored blocks decides how the field is read, not the result
+    for block in ((284, 142), (100, 7), (1440, 721))
+        @test zone_means(kelvin, cells, ["A", "B", "C"], block) ≈ direct
+    end
+    @test_throws "rows 2" zone_cells(DataFrame(zone="A", lat=[41, 30], lon=[-74, -40], weight=1), lon, lat, land)
+end
+
+@testset "names of ERA5's files" begin
+    @test endswith(era5_file(Date(2024, 2)), "202402/e5.oper.an.sfc.128_167_2t.ll025sc.2024020100_2024022923.nc")
 end

@@ -16,7 +16,7 @@ be hourly or daily. Three rules apply:
 - The reference and the product need values at the same hours of the day.
 - The reference needs all of the product's zones. It may have more.
 
-`extract_era5.py` writes hourly values. For a daily or 3-hourly product, first reduce ERA5's table to the same times.
+`extract_era5.jl` writes hourly values. For a daily or 3-hourly product, first reduce ERA5's table to the same times.
 
 ## The product's table
 
@@ -49,21 +49,25 @@ utilities come from Form EIA-861's service territories for 2019 (U.S. Energy Inf
 places come from GeoNames' `cities15000` table (https://www.geonames.org/, CC BY 4.0). `scripts/make_places.jl` builds
 the file.
 
-For other zones, write your own table with these columns and give it to `extract_era5.py`. The `name` column is optional.
+For other zones, write your own table with these columns and give it to `extract_era5.jl`. The `name` column is optional.
 
 ## Extract ERA5
 
 ```
-uv run --script scripts/extract_era5.py <places.csv> <first year> <last year> <out.arrow>
+julia +1.12 -p 6 --project=. scripts/extract_era5.jl <places.csv> <first year> <last year> <table>
 ```
 
 For each place, the script takes the nearest ERA5 cell that is at least half land, on ERA5's 0.25° grid. It then
 averages the places of each zone with their weights. It stops if a place is more than 100 km from a land cell.
 
-The output is always an Arrow file, so give it a name that ends in `.arrow`.
+The table's extension (`.csv`, `.parquet` or `.arrow`) sets its format. ERA5's temperatures are instantaneous values at
+each full hour.
 
-ERA5's temperatures are instantaneous values at each full hour. All 41 zones for 1979 to 2026 take about two minutes. The
-last year can be incomplete: in December 2026, the copy of ERA5 ended in June 2026.
+The script reads the copy of ERA5 that NSF NCAR keeps on AWS, which starts in 1940 and needs no account. Each month is a
+file for the whole globe, and only the parts with your places are downloaded. The number after `-p` is how many months
+are read at once. With six, one year of the 41 zones takes about a minute and a half.
+
+The last year can be incomplete: in December 2026, the copy ended in September 2026.
 
 ## Correct a product
 

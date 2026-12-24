@@ -23,7 +23,7 @@ The plot is from the [worked example](notebooks/example.ipynb). It shows years t
 
 | Table | Holds | Comes from |
 |---|---|---|
-| Reference | temperatures in each zone, from [ERA5's hourly data](https://doi.org/10.24381/cds.adbb2d47) | `scripts/extract_era5.py` |
+| Reference | temperatures in each zone, from [ERA5's hourly data](https://doi.org/10.24381/cds.adbb2d47) | `scripts/extract_era5.jl` |
 | Historical simulation | the product's temperatures in the same zones, in the past | you |
 | Other simulations (optional) | futures of the same product, for example | you |
 
@@ -46,8 +46,7 @@ The method also applies to climate models that follow their own weather.
 
 ## Installation
 
-You need [Julia](https://julialang.org) 1.12. The instructions below assume this was installed with Juliaup. The script
-that extracts ERA5 is in Python and needs [uv](https://docs.astral.sh/uv/), which installs its packages.
+You need [Julia](https://julialang.org) 1.12. The instructions below assume this was installed with Juliaup.
 
 ```
 git clone https://github.com/acorn-model/temperature-correction.git
@@ -58,17 +57,17 @@ julia +1.12 --project=. test/runtests.jl
 
 ## Quick start
 
-Extract ERA5 for the zones in `data/places.csv`, which takes about two minutes and needs no account:
+Extract ERA5 for the zones in `data/places.csv`. This needs no account and takes about an hour for 1981 to 2019:
 
 ```
-uv run --script scripts/extract_era5.py data/places.csv 1979 2026 output/era5.arrow
+julia +1.12 -p 6 --project=. scripts/extract_era5.jl data/places.csv 1981 2019 output/era5.parquet
 ```
 
 Then correct the product's historical simulation and any others. `--years` gives the years in which the historical
 simulation is compared with ERA5:
 
 ```
-julia +1.12 -t 4 --project=. scripts/correct.jl --reference output/era5.arrow --years 1981-2019 \
+julia +1.12 -t 4 --project=. scripts/correct.jl --reference output/era5.parquet --years 1981-2019 \
     --historical <historical file> --out output/corrected <future file> ...
 ```
 
@@ -89,7 +88,8 @@ airport. [NYLoadModel.jl](https://github.com/acorn-model/NYLoadModel.jl) turns t
 ## Data sources
 
 - **ERA5:** hourly data on single levels from 1940 to present, Copernicus Climate Change Service, CC BY 4.0
-  (https://doi.org/10.24381/cds.adbb2d47). The script reads the public copy that Earthmover keeps on AWS.
+  (https://doi.org/10.24381/cds.adbb2d47). The script reads the public copy that NSF NCAR keeps on AWS
+  (https://doi.org/10.5065/BH6N-5N20).
 - **TGW:** Jones et al. (2022), IM3/HyperFACETS Thermodynamic Global Warming (TGW) Simulation Datasets, CC BY 4.0
   (https://doi.org/10.57931/1885756).
 - **nClimGrid-Daily:** Durre et al. (2022), https://doi.org/10.25921/c4gt-r169, used only to check the results.
