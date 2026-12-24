@@ -10,8 +10,7 @@
 #
 # ## Get the data
 #
-# Three tables are needed. Run these commands from the repository's root. They download TGW's uncorrected
-# temperatures (71 MB) and extract ERA5 for the zones:
+# Run these commands from the repository's root. They download TGW's uncorrected temperatures (71 MB):
 #
 # ```
 # mkdir -p output/example
@@ -21,12 +20,13 @@
 # tar -xzf ny_temperature_historical_1980_2019.tar.gz
 # tar -xzf ny_temperature_rcp85hotter_2020_2059.tar.gz
 # cd ../..
-# julia +1.12 -p 6 --project=. scripts/extract_era5.jl data/places.csv 1981 2019 output/example/era5.arrow
 # ```
+#
+# ERA5's temperatures in the same zones come from a published table, which the example downloads below (56 MB).
 #
 # ## Read the tables
 #
-# The repository's functions are in two files. Each table has a column `time` in UTC and a column of temperatures in °C
+# The repository's functions are in three files. Each table has a column `time` in UTC and a column of temperatures in °C
 # for each zone.
 
 import Pkg
@@ -37,9 +37,10 @@ Pkg.instantiate(; io=devnull)
 using CairoMakie, DataFrames, Dates, Statistics
 include(joinpath(ROOT, "src", "quantile_delta_mapping.jl"))
 include(joinpath(ROOT, "src", "tables.jl"))
+include(joinpath(ROOT, "src", "era5_table.jl"))
 
 folder = joinpath(ROOT, "output", "example")
-era5 = read_table(joinpath(folder, "era5.arrow"))
+era5 = read_table(era5_table())
 historical = read_table(joinpath(folder, "zonal_T2C_historical_1980_2019.csv"))
 future = read_table(joinpath(folder, "zonal_T2C_rcp85hotter_2020_2059.csv"))
 first(historical, 3)

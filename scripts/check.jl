@@ -1,8 +1,8 @@
 # Tests the correction on years it wasn't fitted to, and checks that it keeps the product's warming.
 #
 # Usage, from the repository root:
-#   julia +1.12 -t 4 --project=. scripts/check.jl --reference <file> --historical <file> --simulation <file> \
-#       --fit 1981-2000 --test 2001-2019 --out <table.csv>
+#   julia +1.12 -t 4 --project=. scripts/check.jl --historical <file> --simulation <file> \
+#       --fit 1981-2000 --test 2001-2019 --out <table.csv> [--reference <file>]
 #
 # The files are those of scripts/correct.jl. For each place and season, the table gives the errors against the reference
 # over the test years: in the mean, and in the 1st and 99th percentiles of the hourly temperatures, of the product as it
@@ -13,6 +13,7 @@
 using CSV, Printf
 include(joinpath(@__DIR__, "..", "src", "quantile_delta_mapping.jl"))
 include(joinpath(@__DIR__, "..", "src", "tables.jl"))
+include(joinpath(@__DIR__, "..", "src", "era5_table.jl"))
 
 const SEASONS = ["Dec-Feb" => (12, 1, 2), "Mar-May" => (3, 4, 5), "Jun-Aug" => (6, 7, 8), "Sep-Nov" => (9, 10, 11)]
 const STATISTICS = ["mean" => mean, "p01" => x -> quantile(x, 0.01), "p99" => x -> quantile(x, 0.99)]
@@ -21,7 +22,7 @@ function main(args)
     o = Dict(args[i] => args[i + 1] for i in 1:2:length(args))
     span(s) = (:)(parse.(Int, split(s, "-"))...)
     fit, test = span(o["--fit"]), span(o["--test"])
-    reference, historical, simulation = read_table.((o["--reference"], o["--historical"], o["--simulation"]))
+    reference, historical, simulation = read_table.((get(era5_table, o, "--reference"), o["--historical"], o["--simulation"]))
     places = setdiff(names(historical), ["time"])
 
     held_out = correct(fit_correction(reference, historical; years=fit), historical)
