@@ -21,7 +21,7 @@
 # tar -xzf ny_temperature_historical_1980_2019.tar.gz
 # tar -xzf ny_temperature_rcp85hotter_2020_2059.tar.gz
 # cd ../..
-# uv run --script scripts/extract_era5.py data/places.csv 1981 2019 output/example/era5.arrow
+# julia +1.12 -p 6 --project=. scripts/extract_era5.jl data/places.csv 1981 2019 output/example/era5.arrow
 # ```
 #
 # ## Read the tables

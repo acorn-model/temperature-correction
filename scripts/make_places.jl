@@ -1,4 +1,4 @@
-# Writes data/places.csv, the places over which extract_era5.py averages ERA5: a column zone, the place's name, lat, lon
+# Writes data/places.csv, the places over which extract_era5.jl averages ERA5: a column zone, the place's name, lat, lon
 # and weight.
 #
 # Usage, from the repository root:
