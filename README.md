@@ -101,6 +101,11 @@ airport. [NYLoadModel.jl](https://github.com/acorn-model/NYLoadModel.jl) turns t
 - **nClimGrid-Daily:** Durre et al. (2022), https://doi.org/10.25921/c4gt-r169, used only to check the results.
 - **Zones:** [the guide](docs/guide.md#zones) gives the sources of `data/places.csv`.
 
+## Citation
+
+If you use these scripts, cite the release that you used. GitHub gives the reference under "Cite this repository", from
+`CITATION.cff`. If you use the published ERA5 table, cite it too (https://doi.org/10.5281/zenodo.25615925).
+
 ## License
 
 MIT (`LICENSE`). Questions and suggestions are welcome as issues or pull requests.
