@@ -3,15 +3,17 @@
 [![Tests](https://github.com/acorn-model/temperature-correction/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/acorn-model/temperature-correction/actions/workflows/tests.yml)
 [![Coverage](https://codecov.io/gh/acorn-model/temperature-correction/branch/main/graph/badge.svg)](https://codecov.io/gh/acorn-model/temperature-correction)
 
-These scripts bias-correct the 2m air temperature of a climate product relative to the ERA5 reanalysis. They work on tables of
-hourly or daily temperatures, with a column for each place or zone.
+These scripts bias-correct the 2m air temperature of a climate product relative to the ERA5 reanalysis ([Hersbach et al.
+2020](https://doi.org/10.1002/qj.3803)). They work on tables of hourly or daily temperatures, with a column for each
+place or zone.
 
 Use them when a model is fitted to observed temperatures and then run on climate simulations. Models of electricity
 load, power plant outages and electric vehicle charging are examples.
 
-The error can be large. The Thermodynamic Global Warming (TGW) simulations, for example, are 1.8 to 4.5 °C colder than
-the station-based dataset nClimGrid-Daily in New York's load zones in winter (December to February, 2010 to 2019, both
-averaged over each zone's area).
+The error can be large. The Thermodynamic Global Warming (TGW) simulations ([Jones et al.
+2022](https://doi.org/10.57931/1885756)), for example, are 1.8 to 4.5 °C colder than the station-based dataset
+nClimGrid-Daily ([Durre et al. 2022](https://doi.org/10.25921/c4gt-r169)) in New York's load zones in winter (December
+to February, 2010 to 2019, both averaged over each zone's area).
 
 ![Hourly winter temperatures in two of New York's zones: ERA5, TGW as published and TGW corrected](docs/assets/winter.png)
 
@@ -21,7 +23,7 @@ The plot is from the [worked example](notebooks/example.ipynb). It shows years t
 
 | Table | Holds | Comes from |
 |---|---|---|
-| Reference | ERA5's temperatures in each zone | `scripts/extract_era5.py` |
+| Reference | temperatures in each zone, from [ERA5's hourly data](https://doi.org/10.24381/cds.adbb2d47) | `scripts/extract_era5.py` |
 | Historical simulation | the product's temperatures in the same zones, in the past | you |
 | Other simulations (optional) | futures of the same product, for example | you |
 
@@ -36,16 +38,16 @@ The product can be any climate model, downscaled dataset or reanalysis.
 3. Add to each value of a simulation the correction at the value's rank within that simulation.
 
 The correction can therefore differ between cold and mild days, seasons, and day and night. A future simulation keeps
-its own change from the historical one at each rank. We use quantile delta mapping for the bias correction (Cannon, Sobie and
-Murdock 2015, https://doi.org/10.1175/JCLI-D-14-00754.1).
+its own change from the historical one at each rank. We use quantile delta mapping for the bias correction ([Cannon,
+Sobie and Murdock 2015](https://doi.org/10.1175/JCLI-D-14-00754.1)).
 
 Only distributions are compared, so the product's weather on a given date doesn't have to match the observed weather.
 The method also applies to climate models that follow their own weather.
 
 ## Installation
 
-You need [Julia](https://julialang.org) 1.12. The instructions below assume this was installed with Juliaup. Two of the scripts are in Python and need
-[uv](https://docs.astral.sh/uv/), which installs their packages.
+You need [Julia](https://julialang.org) 1.12. The instructions below assume this was installed with Juliaup. Two of the
+scripts are in Python and need [uv](https://docs.astral.sh/uv/), which installs their packages.
 
 ```
 git clone https://github.com/acorn-model/temperature-correction.git
