@@ -3,6 +3,7 @@ title: "temperature-correction: bias correction of climate products' temperature
 message: If you use these scripts, please cite the release that you used.
 type: software
 version: 1.0.0
+date-released: 2026-12-24
 license: MIT
 authors:
   - family-names: Srikrishnan
