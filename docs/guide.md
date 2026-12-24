@@ -119,7 +119,7 @@ difference between the two changes.
 ## Compare with station data
 
 ```
-uv run --script scripts/check_reference.py <first year> <last year> <cache folder> <reference file> [<product file> ...]
+julia +1.12 --project=. scripts/check_reference.jl <first year> <last year> <cache folder> <reference file> [<product file> ...]
 ```
 
 This compares daily temperatures with NOAA's nClimGrid-Daily, which rests on weather stations. It covers New York only,
