@@ -46,8 +46,8 @@ The method also applies to climate models that follow their own weather.
 
 ## Installation
 
-You need [Julia](https://julialang.org) 1.12. The instructions below assume this was installed with Juliaup. Two of the
-scripts are in Python and need [uv](https://docs.astral.sh/uv/), which installs their packages.
+You need [Julia](https://julialang.org) 1.12. The instructions below assume this was installed with Juliaup. The script
+that extracts ERA5 is in Python and needs [uv](https://docs.astral.sh/uv/), which installs its packages.
 
 ```
 git clone https://github.com/acorn-model/temperature-correction.git

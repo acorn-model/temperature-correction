@@ -97,7 +97,7 @@ within 0.24 °C.
 
 ### Station data
 
-`scripts/check_reference.py` compares daily temperatures with NOAA's nClimGrid-Daily, a grid interpolated from station
+`scripts/check_reference.jl` compares daily temperatures with NOAA's nClimGrid-Daily, a grid interpolated from station
 observations. A day's temperature is the mean of its highest and lowest. The table covers New York's zones in 2010 to
 2019, with counties weighted by population:
 
