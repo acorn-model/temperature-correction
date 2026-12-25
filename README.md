@@ -2,6 +2,7 @@
 
 [![Tests](https://github.com/acorn-model/temperature-correction/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/acorn-model/temperature-correction/actions/workflows/tests.yml)
 [![Coverage](https://codecov.io/gh/acorn-model/temperature-correction/branch/main/graph/badge.svg)](https://codecov.io/gh/acorn-model/temperature-correction)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25616984.svg)](https://doi.org/10.5281/zenodo.25616984)
 
 These scripts bias-correct the 2m air temperature of a climate product relative to the ERA5 reanalysis ([Hersbach et al.
 2020](https://doi.org/10.1002/qj.3803)). They work on tables of hourly or daily temperatures, with a column for each
@@ -103,8 +104,11 @@ airport. [NYLoadModel.jl](https://github.com/acorn-model/NYLoadModel.jl) turns t
 
 ## Citation
 
-If you use these scripts, cite the release that you used. GitHub gives the reference under "Cite this repository", from
-`CITATION.cff`. If you use the published ERA5 table, cite it too (https://doi.org/10.5281/zenodo.25615925).
+If you use these scripts, cite the release that you used. Each release has its own DOI on Zenodo, listed at
+https://doi.org/10.5281/zenodo.25616984. Version 1.0.0 is https://doi.org/10.5281/zenodo.25616985. GitHub gives the
+reference under "Cite this repository", from `CITATION.cff`.
+
+If you use the published ERA5 table, cite it too (https://doi.org/10.5281/zenodo.25615925).
 
 ## License
 
